@@ -6,6 +6,32 @@ import { getSlug } from "@/i18n/pages";
 import { validateContactInput } from "@/lib/contact/validation";
 import { CheckCircleIcon } from "@/components/icons";
 
+const CONTACT_SUBMITTED_KEY = "veloct_contact_submitted";
+
+function hasContactSubmitted(): boolean {
+  try {
+    return window.sessionStorage.getItem(CONTACT_SUBMITTED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markContactSubmitted(): void {
+  try {
+    window.sessionStorage.setItem(CONTACT_SUBMITTED_KEY, "1");
+  } catch {
+    // Ignore storage errors (e.g. private browsing restrictions)
+  }
+}
+
+function clearContactSubmitted(): void {
+  try {
+    window.sessionStorage.removeItem(CONTACT_SUBMITTED_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 type FormProps = {
   locale: string;
   labels: {
@@ -51,7 +77,7 @@ export default function ContactForm({
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [generalError, setGeneralError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [alternatives, setAlternatives] = useState<{
     email?: string;
     whatsapp?: string;
@@ -73,6 +99,12 @@ export default function ContactForm({
   };
 
   useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      if (hasContactSubmitted()) {
+        setIsSubmitted(true);
+      }
+    });
+
     let ignore = false;
     fetch("/api/contact")
       .then((res) => (res.ok ? res.json() : null))
@@ -86,6 +118,7 @@ export default function ContactForm({
       });
 
     return () => {
+      cancelAnimationFrame(rafId);
       ignore = true;
     };
   }, []);
@@ -94,7 +127,8 @@ export default function ContactForm({
     e.preventDefault();
     setFieldErrors({});
     setGeneralError(null);
-    setSuccessMessage(null);
+    setIsSubmitted(false);
+    clearContactSubmitted();
     setAlternatives(null);
 
     // Validasi instan di sisi klien sebelum pengiriman
@@ -213,7 +247,8 @@ export default function ContactForm({
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.status === "sent") {
-        setSuccessMessage(data.message);
+        markContactSubmitted();
+        setIsSubmitted(true);
         // Reset form inputs
         setName("");
         setEmail("");
@@ -253,7 +288,7 @@ export default function ContactForm({
 
   return (
     <div className="rounded-2xl bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.06)] md:p-8">
-      {successMessage ? (
+      {isSubmitted ? (
         <div className="flex flex-col items-center py-6 text-center md:py-10">
           {/* Green Check Icon */}
           <CheckCircleIcon size={64} className="text-forest-500" />
@@ -274,6 +309,7 @@ export default function ContactForm({
           {/* Tombol Kembali ke Beranda */}
           <Link
             href="/"
+            onClick={clearContactSubmitted}
             className="mt-8 block w-full rounded-xl bg-neutral-900 py-3.5 text-center text-sm font-semibold text-white transition hover:bg-neutral-800"
           >
             {labels.backHome ||
@@ -283,7 +319,10 @@ export default function ContactForm({
           {/* Link Kirim Pesan Lain */}
           <button
             type="button"
-            onClick={() => setSuccessMessage(null)}
+            onClick={() => {
+              clearContactSubmitted();
+              setIsSubmitted(false);
+            }}
             className="mt-5 text-sm font-medium text-neutral-900 underline underline-offset-4 transition hover:text-neutral-600"
           >
             {labels.sendAnother ||

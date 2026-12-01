@@ -9,6 +9,64 @@ import { PAGES, getSlug } from "@/i18n/pages";
 
 import LanguageSwitcher from "@/components/language-switcher";
 
+export function HeaderContactButton({
+  href,
+  label,
+}: {
+  href: string;
+  label: string;
+}) {
+  const pathname = usePathname();
+  const isContactPage = pathname === href;
+
+  return (
+    <Link
+      href={href}
+      aria-current={isContactPage ? "page" : undefined}
+      className={`rounded-lg border border-red-700 px-4 py-2 text-sm font-semibold text-red-700 transition-colors ${
+        isContactPage ? "" : "btn-flame-hover"
+      }`}
+    >
+      {label}
+    </Link>
+  );
+}
+
+export function DesktopNav() {
+  const locale = useLocale();
+  const t = useTranslations("common");
+  const pathname = usePathname();
+
+  const items = PAGES.filter(
+    (page) => page.key !== "privacy" && page.key !== "contact"
+  ).map((page) => ({
+    key: page.key,
+    href: `/${getSlug(page.key, locale)}`,
+  }));
+
+  return (
+    <nav aria-label={t("nav.aria")} className="hidden lg:block">
+      <ul className="flex items-center gap-1 text-sm">
+        {items.map((item) => (
+          <li key={item.key}>
+            <Link
+              href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={`relative block px-3 py-2 transition-colors duration-200 ${
+                pathname === item.href
+                  ? "font-semibold text-neutral-900 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-linear-to-r after:from-red-500 after:via-red-700 after:to-red-600 after:content-['']"
+                  : "font-medium text-neutral-600 hover:font-bold hover:text-red-700"
+              }`}
+            >
+              {t(`nav.${item.key}`)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default function SiteNav() {
   const locale = useLocale();
   const t = useTranslations("common");
@@ -39,26 +97,6 @@ export default function SiteNav() {
 
   return (
     <>
-      <nav aria-label={t("nav.aria")} className="hidden lg:block">
-        <ul className="flex items-center gap-1 text-sm">
-          {items.map((item) => (
-            <li key={item.key}>
-              <Link
-                href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                className={`relative block px-3 py-2 transition-colors duration-200 ${
-                  pathname === item.href
-                    ? "font-semibold text-neutral-900 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-linear-to-r after:from-red-500 after:via-red-700 after:to-red-600 after:content-['']"
-                    : "font-medium text-neutral-600 hover:font-bold hover:text-red-700"
-                }`}
-              >
-                {t(`nav.${item.key}`)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
       <button
         ref={menuButtonRef}
         type="button"

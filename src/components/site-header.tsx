@@ -2,7 +2,10 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import LanguageSwitcher from "@/components/language-switcher";
-import SiteNav from "@/components/site-nav";
+import SiteNav, {
+  DesktopNav,
+  HeaderContactButton,
+} from "@/components/site-nav";
 import { Link } from "@/i18n/navigation";
 import { getSlug } from "@/i18n/pages";
 
@@ -29,18 +32,17 @@ export default async function SiteHeader({ locale }: Props) {
               className="h-auto w-[60px]"
             />
           </Link>
-          <SiteNav />
+          <DesktopNav />
         </div>
         <div className="flex items-center gap-2">
-          <Link
+          <HeaderContactButton
             href={`/${getSlug("contact", locale)}`}
-            className="btn-flame-hover rounded-lg border border-red-700 px-4 py-2 text-sm font-semibold text-red-700 transition-colors"
-          >
-            {t("nav.contact")}
-          </Link>
+            label={t("nav.contact")}
+          />
           <div className="hidden lg:block">
             <LanguageSwitcher locale={locale} label={t("switcher.label")} />
           </div>
+          <SiteNav />
         </div>
       </div>
     </header>

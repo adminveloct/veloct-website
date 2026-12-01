@@ -42,64 +42,6 @@ type Props = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
-function LinkedInIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.36 4.25 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" />
-    </svg>
-  );
-}
-
-function MemberName({
-  name,
-  linkedin,
-  linkedinLabel,
-  size = "md",
-}: {
-  name: string;
-  linkedin?: string;
-  linkedinLabel: string;
-  size?: "md" | "lg";
-}) {
-  const parts = name.trim().split(/\s+/);
-  const firstWords = parts.slice(0, -1).join(" ");
-  const lastWord = parts[parts.length - 1];
-
-  const iconLinkClasses =
-    size === "lg"
-      ? "ml-2 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-neutral-900 align-middle text-white transition hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 md:h-8 md:w-8"
-      : "ml-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 align-middle text-white transition hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900";
-
-  const iconSvgClasses =
-    size === "lg" ? "h-3.5 w-3.5 md:h-4 md:w-4" : "h-3 w-3";
-
-  return (
-    <>
-      {firstWords ? `${firstWords} ` : ""}
-      <span className="inline-flex items-center whitespace-nowrap">
-        <span>{lastWord}</span>
-        {linkedin ? (
-          <a
-            href={linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${linkedinLabel} ${name}`}
-            title={`${linkedinLabel} ${name}`}
-            className={iconLinkClasses}
-          >
-            <LinkedInIcon className={iconSvgClasses} />
-          </a>
-        ) : null}
-      </span>
-    </>
-  );
-}
-
 export const dynamicParams = false;
 
 const LOGO_ROW_BACKGROUNDS = ["bg-red-100", "bg-mint-100", "bg-sun-100"] as const;
@@ -449,16 +391,16 @@ export default async function SlugPage({ params }: Props) {
               {t("teamLabel")}
             </h2>
 
-            <article className="mt-8 flex flex-col gap-4 rounded-[20px] bg-mint-100 p-4 md:mt-10 md:grid md:grid-cols-[minmax(0,519.33px)_1fr] md:items-center md:gap-8 md:p-6 lg:p-7">
+            <article className="mt-8 flex flex-col gap-4 rounded-[20px] bg-mint-100 p-4 md:mt-10 md:grid md:grid-cols-[minmax(0,260px)_1fr] md:items-center md:gap-6 md:p-5 lg:grid-cols-[minmax(0,300px)_1fr]">
               <div
-                className="relative w-full max-w-[519.33px] overflow-hidden rounded-[14px] bg-neutral-100"
+                className="relative w-full max-w-[240px] overflow-hidden rounded-[14px] bg-neutral-100 md:max-w-[260px] lg:max-w-[300px]"
                 style={{ aspectRatio: "519.33 / 440" }}
               >
                 <Image
                   src={TEAM_PHOTOS[teamLead.id]}
                   alt={teamLead.name}
                   fill
-                  sizes="(min-width: 1024px) 519px, 100vw"
+                  sizes="(min-width: 1024px) 300px, (min-width: 768px) 260px, 240px"
                   className="object-cover object-[center_35%]"
                 />
               </div>
@@ -467,16 +409,8 @@ export default async function SlugPage({ params }: Props) {
                   {teamLead.badge}
                 </span>
                 <h3 className="mt-3 text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl">
-                  <MemberName
-                    name={teamLead.name}
-                    linkedin={teamLead.linkedin}
-                    linkedinLabel={t("teamLinkedin")}
-                    size="lg"
-                  />
+                  {teamLead.name}
                 </h3>
-                <p className="mt-1 text-sm font-semibold text-red-700 md:text-base">
-                  {teamLead.role}
-                </p>
                 {teamLead.certifications.length > 0 && (
                   <div className="mt-3">
                     <p className="text-xs font-bold text-neutral-900">
@@ -521,79 +455,68 @@ export default async function SlugPage({ params }: Props) {
               {teamMembers.map((member, index) => (
                 <li
                   key={member.id}
-                  className="flex flex-row items-start gap-4 rounded-[20px] bg-neutral-100 p-4 md:h-full md:flex-col md:p-4"
+                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 md:grid md:grid-cols-[112px_1fr] md:items-start md:gap-3.5 lg:grid-cols-[124px_1fr] lg:gap-4"
                 >
-                  <div
-                    className="relative w-[110px] shrink-0 overflow-hidden rounded-[14px] bg-neutral-300 sm:w-[130px] md:w-full md:max-w-[362.67px]"
-                    style={{ aspectRatio: "362.67 / 330" }}
-                  >
-                    <Image
-                      src={TEAM_PHOTOS[member.id]}
-                      alt={member.name}
-                      fill
-                      sizes="(min-width: 1024px) 363px, (min-width: 768px) 45vw, 130px"
-                      className="object-cover object-[center_35%]"
-                    />
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-col md:h-full md:justify-between">
-                    <div>
-                      <span
-                        className={`inline-flex rounded-md px-2.5 py-0.5 text-xs font-bold ${TEAM_MEMBER_BADGE_COLORS[index % TEAM_MEMBER_BADGE_COLORS.length]}`}
-                      >
-                        {member.badge}
-                      </span>
-                      <h3 className="mt-2 text-base font-bold tracking-tight text-neutral-900 md:text-lg">
-                        <MemberName
-                          name={member.name}
-                          linkedin={member.linkedin}
-                          linkedinLabel={t("teamLinkedin")}
-                          size="md"
-                        />
-                      </h3>
-                      <p className="mt-0.5 text-xs font-semibold text-red-700 md:text-sm">
-                        {member.role}
-                      </p>
-
-                      {member.certifications.length > 0 && (
-                        <div className="mt-2.5">
-                          <p className="text-[11px] font-bold text-neutral-900">
-                            {t("teamCertLabel")}
-                          </p>
-                          <ul className="mt-1 flex flex-wrap gap-1.5">
-                            {member.certifications.map((certification) => (
-                              <li
-                                key={certification}
-                                className="max-w-full rounded-md bg-neutral-200 px-2 py-0.5 text-[10px] font-medium leading-snug text-neutral-800 md:text-[11px]"
-                              >
-                                {certification}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-
-                      {member.skills && (
-                        <div className="mt-2.5">
-                          <p className="text-[11px] font-bold text-neutral-900">
-                            {t("teamSkillsLabel")}
-                          </p>
-                          <p className="mt-0.5 text-xs text-neutral-700">
-                            {member.skills}
-                          </p>
-                        </div>
-                      )}
-
-                      {member.bio && (
-                        <div className="mt-2.5">
-                          <p className="text-[11px] font-bold text-neutral-900">
-                            {t("teamBioLabel")}
-                          </p>
-                          <p className="mt-0.5 text-xs leading-relaxed text-neutral-600">
-                            {member.bio}
-                          </p>
-                        </div>
-                      )}
+                  <div className="flex min-w-0 flex-col gap-2.5">
+                    <div
+                      className="relative w-[160px] overflow-hidden rounded-[12px] bg-neutral-300 md:w-full"
+                      style={{ aspectRatio: "362.67 / 330" }}
+                    >
+                      <Image
+                        src={TEAM_PHOTOS[member.id]}
+                        alt={member.name}
+                        fill
+                        sizes="(min-width: 1024px) 124px, (min-width: 768px) 112px, 160px"
+                        className="object-cover object-[center_35%]"
+                      />
                     </div>
+                    {member.certifications.length > 0 && (
+                      <div>
+                        <p className="text-[11px] font-bold text-neutral-900">
+                          {t("teamCertLabel")}
+                        </p>
+                        <ul className="mt-1 flex flex-col gap-1">
+                          {member.certifications.map((certification) => (
+                            <li
+                              key={certification}
+                              className="w-fit max-w-full rounded-md bg-neutral-200 px-2 py-0.5 text-[10px] font-medium leading-snug text-neutral-800"
+                            >
+                              {certification}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {member.skills && (
+                      <div>
+                        <p className="text-[11px] font-bold text-neutral-900">
+                          {t("teamSkillsLabel")}
+                        </p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-neutral-700">
+                          {member.skills}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex min-w-0 flex-col items-start">
+                    <span
+                      className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-bold leading-snug ${TEAM_MEMBER_BADGE_COLORS[index % TEAM_MEMBER_BADGE_COLORS.length]}`}
+                    >
+                      {member.badge}
+                    </span>
+                    <h3 className="mt-2 text-base font-bold leading-snug tracking-tight text-neutral-900">
+                      {member.name}
+                    </h3>
+                    {member.bio && (
+                      <div className="mt-2">
+                        <p className="text-[11px] font-bold text-neutral-900">
+                          {t("teamBioLabel")}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-neutral-600">
+                          {member.bio}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}

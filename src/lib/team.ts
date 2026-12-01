@@ -17,16 +17,6 @@ export type TeamData = {
   teamMembers: TeamMember[];
 };
 
-const BADGE_MAP: Record<string, { id: string; en: string }> = {
-  "ivan-sudirman": { id: "Bisnis & Pemerintah", en: "Business & Gov" },
-  "azka-nurun-ala": { id: "Software & Cloud", en: "Software & Cloud" },
-  "rizki-mahasari": { id: "Proses Bisnis", en: "Business Process" },
-  daffa: { id: "Data & AI", en: "Data & AI" },
-  "asyifa-nurul-shafira": { id: "AI & UI/UX", en: "AI & UI/UX" },
-  "husnia-munzayana": { id: "Cloud Engineer", en: "Cloud Engineer" },
-  "fauzan-rajwa-dhavansyah": { id: "Cloud & Dokumentasi", en: "Cloud & Docs" },
-};
-
 const HIERARCHY_ORDER: Record<string, number> = {
   "ivan-sudirman": 0,
   "azka-nurun-ala": 1,
@@ -41,6 +31,34 @@ const HIERARCHY_ORDER: Record<string, number> = {
 const BIO_EN_FALLBACK: Record<string, string> = {
   "ivan-sudirman": "Continuously learning and innovating.",
 };
+
+export function replaceAmpersand(text: string, locale: string): string {
+  if (!text) return "";
+  const conjunction = locale === "en" ? "and" : "dan";
+  return text
+    .replace(/\s*&\s*/g, ` ${conjunction} `)
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+export function formatCertification(raw: string, locale: string): string {
+  const cleaned = raw.trim().replace(/\.+$/, "");
+  if (!cleaned) return "";
+
+  const isEn = locale === "en";
+  const lower = cleaned.toLowerCase();
+
+  if (lower.includes("aws") && lower.includes("ai")) {
+    return isEn ? "AI Certification from AWS" : "Sertifikasi AI dari AWS";
+  }
+
+  if (lower.includes("aws") && lower.includes("cloud")) {
+    return isEn ? "Cloud Certification from AWS" : "Sertifikasi Cloud dari AWS";
+  }
+
+  const withoutYear = cleaned.replace(/\s*\(?\d{4}\)?\s*$/, "").trim();
+  return replaceAmpersand(withoutYear || cleaned, locale);
+}
 
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -102,12 +120,13 @@ export function toSlug(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function parseCertifications(raw: string): string[] {
+export function parseCertifications(raw: string, locale = "id"): string[] {
   if (!raw || !raw.trim()) return [];
-  return raw
+  const formatted = raw
     .split(/(?:,|\.\s+|\n)/)
-    .map((s) => s.trim().replace(/\.+$/, ""))
+    .map((s) => formatCertification(s, locale))
     .filter((s) => s.length > 0);
+  return Array.from(new Set(formatted));
 }
 
 export function parseTeamCsv(csvText: string, locale: string): TeamData {
@@ -140,15 +159,13 @@ export function parseTeamCsv(csvText: string, locale: string): TeamData {
     if (!name) continue;
 
     const id = toSlug(name);
-    const role = isEn && roleEn ? roleEn : roleId;
-    const bio = isEn
-      ? bioEn || BIO_EN_FALLBACK[id] || bioId
-      : bioId;
-
-    const badge =
-      BADGE_MAP[id]?.[isEn ? "en" : "id"] ||
-      skills.split(",")[0].trim().slice(0, 24) ||
-      role;
+    const role = replaceAmpersand(isEn && roleEn ? roleEn : roleId, locale);
+    const bio = replaceAmpersand(
+      isEn ? bioEn || BIO_EN_FALLBACK[id] || bioId : bioId,
+      locale,
+    );
+    const formattedSkills = replaceAmpersand(skills, locale);
+    const badge = role;
 
     const linkedin = linkedinRaw
       ? linkedinRaw.startsWith("http")
@@ -156,14 +173,14 @@ export function parseTeamCsv(csvText: string, locale: string): TeamData {
         : `https://${linkedinRaw}`
       : "";
 
-    const certifications = parseCertifications(certRaw);
+    const certifications = parseCertifications(certRaw, locale);
 
     members.push({
       id,
       badge,
       name,
       role,
-      skills,
+      skills: formattedSkills,
       bio,
       certifications,
       linkedin,
@@ -175,7 +192,7 @@ export function parseTeamCsv(csvText: string, locale: string): TeamData {
 
   const teamLead = members[0] || {
     id: "ivan-sudirman",
-    badge: isEn ? "Business & Gov" : "Bisnis & Pemerintah",
+    badge: isEn ? "CEO" : "Direktur Utama",
     name: "Ivan Sudirman",
     role: isEn ? "CEO" : "Direktur Utama",
     skills: "Business and Gov Solution",

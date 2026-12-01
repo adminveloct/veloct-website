@@ -49,16 +49,16 @@ export function Hero({
           {children}
         </div>
 
-        <div className="ml-auto w-full max-w-sm md:max-w-md">
+        <div className="mx-auto w-full max-w-sm overflow-hidden rounded-xl shadow-[0px_4px_12px_0px_rgba(0,0,0,0.08)] md:max-w-md lg:ml-auto lg:mr-0">
           <Image
             src={imageSrc}
             alt={imageAlt}
             priority
             fetchPriority="high"
-            width={921}
-            height={1080}
+            width={1536}
+            height={1149}
             sizes="(min-width: 768px) 448px, 384px"
-            className="block h-auto w-full"
+            className="block h-auto w-full scale-[1.06] object-cover object-top"
           />
         </div>
       </Container>

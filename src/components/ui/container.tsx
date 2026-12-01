@@ -11,9 +11,9 @@ export function Container({
   ...props
 }: ContainerProps) {
   const sizeStyles = {
-    narrow: "max-w-4xl",
-    default: "max-w-6xl",
-    wide: "max-w-7xl",
+    narrow: "max-w-[calc(56rem+3rem)]",
+    default: "max-w-[1200px]",
+    wide: "max-w-[calc(80rem+3rem)]",
   };
 
   return (

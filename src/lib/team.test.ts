@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  formatCertification,
   getTeamData,
   parseCertifications,
   parseCsv,
   parseTeamCsv,
+  replaceAmpersand,
   toSlug,
 } from "./team";
 
@@ -35,17 +37,35 @@ describe("toSlug", () => {
   });
 });
 
+describe("replaceAmpersand", () => {
+  it("replaces & with dan for Indonesian and and for English", () => {
+    expect(replaceAmpersand("Konsultan Data & AI", "id")).toBe(
+      "Konsultan Data dan AI",
+    );
+    expect(replaceAmpersand("AI & Data Consultant", "en")).toBe(
+      "AI and Data Consultant",
+    );
+  });
+});
+
 describe("parseCertifications", () => {
-  it("parses single, multiple, and empty certifications", () => {
-    expect(parseCertifications("")).toEqual([]);
-    expect(parseCertifications("AWS Cloud Practitioner (2026)")).toEqual([
-      "AWS Cloud Practitioner (2026)",
+  it("parses and generalizes single, multiple, and empty certifications", () => {
+    expect(parseCertifications("", "id")).toEqual([]);
+    expect(parseCertifications("AWS Cloud Practitioner (2026)", "id")).toEqual([
+      "Sertifikasi Cloud dari AWS",
+    ]);
+    expect(parseCertifications("AWS Cloud Practitioner (2026)", "en")).toEqual([
+      "Cloud Certification from AWS",
     ]);
     expect(
       parseCertifications(
         "AWS Cloud Practitioner 2026. AWS AI Practitioner 2026",
+        "id",
       ),
-    ).toEqual(["AWS Cloud Practitioner 2026", "AWS AI Practitioner 2026"]);
+    ).toEqual(["Sertifikasi Cloud dari AWS", "Sertifikasi AI dari AWS"]);
+    expect(formatCertification("AWS AI Practitioner (2026)", "en")).toBe(
+      "AI Certification from AWS",
+    );
   });
 });
 
@@ -80,15 +100,29 @@ Rahasia,Hidden Role,Hidden Role,Secret,Bio secret,,,,,Tidak setuju`;
 });
 
 describe("getTeamData", () => {
-  it("loads and returns team data from the project CSV", () => {
+  it("loads and returns team data from the project CSV with badges from role and generalized certifications", () => {
     const idData = getTeamData("id");
     expect(idData.teamLead.name).toBe("Ivan Sudirman");
     expect(idData.teamLead.role).toBe("Direktur Utama");
+    expect(idData.teamLead.badge).toBe("Direktur Utama");
     expect(idData.teamMembers).toHaveLength(6);
     expect(idData.teamMembers[0].name).toBe("Azka Nurun Ala");
+    expect(idData.teamMembers[0].certifications).toEqual([
+      "Sertifikasi Cloud dari AWS",
+    ]);
+
+    const daffaId = idData.teamMembers.find((m) => m.id === "daffa");
+    expect(daffaId?.badge).toBe("Konsultan Data dan AI");
+    expect(daffaId?.certifications).toEqual(["Sertifikasi AI dari AWS"]);
 
     const enData = getTeamData("en");
     expect(enData.teamLead.role).toBe("CEO");
+    expect(enData.teamLead.badge).toBe("CEO");
     expect(enData.teamMembers[0].role).toBe("Technical Director");
+    expect(enData.teamMembers[0].badge).toBe("Technical Director");
+
+    const daffaEn = enData.teamMembers.find((m) => m.id === "daffa");
+    expect(daffaEn?.badge).toBe("AI and Data Consultant");
+    expect(daffaEn?.certifications).toEqual(["AI Certification from AWS"]);
   });
 });

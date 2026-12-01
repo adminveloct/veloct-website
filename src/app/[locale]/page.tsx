@@ -108,7 +108,7 @@ export default async function HomePage({ params }: Props) {
         })}
         ctaText={t("button")}
         ctaHref={`/${getSlug("services-products", locale)}`}
-        imageSrc="/images/hero.png"
+        imageSrc="/images/foto-tim.webp"
         imageAlt={t("heroImageAlt")}
         scrollHintText={t("scrollHint")}
         scrollHintHref={`#${servicesSectionId}`}

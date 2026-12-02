@@ -455,7 +455,7 @@ export default async function SlugPage({ params }: Props) {
               {teamMembers.map((member, index) => (
                 <li
                   key={member.id}
-                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 lg:grid lg:grid-cols-[124px_1fr] lg:content-start lg:items-start lg:gap-x-4 lg:gap-y-2.5"
+                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 lg:grid lg:grid-cols-[96px_1fr] lg:content-start lg:items-start lg:gap-x-3 lg:gap-y-2.5 lg:p-3.5 xl:grid-cols-[124px_1fr] xl:gap-x-4 xl:p-4"
                 >
                   <div
                     className="relative w-[160px] overflow-hidden rounded-[12px] bg-neutral-300 lg:col-start-1 lg:row-start-1 lg:w-full"
@@ -465,7 +465,7 @@ export default async function SlugPage({ params }: Props) {
                       src={TEAM_PHOTOS[member.id]}
                       alt={member.name}
                       fill
-                      sizes="(min-width: 1024px) 124px, 160px"
+                      sizes="(min-width: 1280px) 124px, (min-width: 1024px) 96px, 160px"
                       className="object-cover object-[center_35%]"
                     />
                   </div>

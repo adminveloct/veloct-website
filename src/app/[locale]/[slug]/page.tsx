@@ -451,54 +451,25 @@ export default async function SlugPage({ params }: Props) {
               </div>
             </article>
 
-            <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+            <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
               {teamMembers.map((member, index) => (
                 <li
                   key={member.id}
-                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 md:grid md:grid-cols-[112px_1fr] md:items-start md:gap-3.5 lg:grid-cols-[124px_1fr] lg:gap-4"
+                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 lg:grid lg:grid-cols-[124px_1fr] lg:content-start lg:items-start lg:gap-x-4 lg:gap-y-2.5"
                 >
-                  <div className="flex min-w-0 flex-col gap-2.5">
-                    <div
-                      className="relative w-[160px] overflow-hidden rounded-[12px] bg-neutral-300 md:w-full"
-                      style={{ aspectRatio: "362.67 / 330" }}
-                    >
-                      <Image
-                        src={TEAM_PHOTOS[member.id]}
-                        alt={member.name}
-                        fill
-                        sizes="(min-width: 1024px) 124px, (min-width: 768px) 112px, 160px"
-                        className="object-cover object-[center_35%]"
-                      />
-                    </div>
-                    {member.certifications.length > 0 && (
-                      <div>
-                        <p className="text-[11px] font-bold text-neutral-900">
-                          {t("teamCertLabel")}
-                        </p>
-                        <ul className="mt-1 flex flex-col gap-1">
-                          {member.certifications.map((certification) => (
-                            <li
-                              key={certification}
-                              className="w-fit max-w-full rounded-md bg-neutral-200 px-2 py-0.5 text-[10px] font-medium leading-snug text-neutral-800"
-                            >
-                              {certification}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {member.skills && (
-                      <div>
-                        <p className="text-[11px] font-bold text-neutral-900">
-                          {t("teamSkillsLabel")}
-                        </p>
-                        <p className="mt-0.5 text-[11px] leading-snug text-neutral-700">
-                          {member.skills}
-                        </p>
-                      </div>
-                    )}
+                  <div
+                    className="relative w-[160px] overflow-hidden rounded-[12px] bg-neutral-300 lg:col-start-1 lg:row-start-1 lg:w-full"
+                    style={{ aspectRatio: "362.67 / 330" }}
+                  >
+                    <Image
+                      src={TEAM_PHOTOS[member.id]}
+                      alt={member.name}
+                      fill
+                      sizes="(min-width: 1024px) 124px, 160px"
+                      className="object-cover object-[center_35%]"
+                    />
                   </div>
-                  <div className="flex min-w-0 flex-col items-start">
+                  <div className="flex min-w-0 flex-col items-start lg:col-start-2 lg:row-start-1 lg:row-span-2">
                     <span
                       className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-bold leading-snug ${TEAM_MEMBER_BADGE_COLORS[index % TEAM_MEMBER_BADGE_COLORS.length]}`}
                     >
@@ -518,6 +489,37 @@ export default async function SlugPage({ params }: Props) {
                       </div>
                     )}
                   </div>
+                  {(member.certifications.length > 0 || member.skills) && (
+                    <div className="flex min-w-0 flex-col gap-2.5 lg:col-start-1 lg:row-start-2">
+                      {member.certifications.length > 0 && (
+                        <div>
+                          <p className="text-[11px] font-bold text-neutral-900">
+                            {t("teamCertLabel")}
+                          </p>
+                          <ul className="mt-1 flex flex-col gap-1">
+                            {member.certifications.map((certification) => (
+                              <li
+                                key={certification}
+                                className="w-fit max-w-full rounded-md bg-neutral-200 px-2 py-0.5 text-[10px] font-medium leading-snug text-neutral-800"
+                              >
+                                {certification}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {member.skills && (
+                        <div>
+                          <p className="text-[11px] font-bold text-neutral-900">
+                            {t("teamSkillsLabel")}
+                          </p>
+                          <p className="mt-0.5 text-[11px] leading-snug text-neutral-700">
+                            {member.skills}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

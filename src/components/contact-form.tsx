@@ -7,10 +7,21 @@ import { validateContactInput } from "@/lib/contact/validation";
 import { CheckCircleIcon } from "@/components/icons";
 
 const CONTACT_SUBMITTED_KEY = "veloct_contact_submitted";
+const CONTACT_SUBMITTED_TTL_MS = 5 * 60 * 1000;
 
 function hasContactSubmitted(): boolean {
   try {
-    return window.sessionStorage.getItem(CONTACT_SUBMITTED_KEY) === "1";
+    const raw = window.sessionStorage.getItem(CONTACT_SUBMITTED_KEY);
+    if (!raw) return false;
+    const submittedAt = Number(raw);
+    if (
+      !Number.isFinite(submittedAt) ||
+      Date.now() - submittedAt > CONTACT_SUBMITTED_TTL_MS
+    ) {
+      window.sessionStorage.removeItem(CONTACT_SUBMITTED_KEY);
+      return false;
+    }
+    return true;
   } catch {
     return false;
   }
@@ -18,7 +29,7 @@ function hasContactSubmitted(): boolean {
 
 function markContactSubmitted(): void {
   try {
-    window.sessionStorage.setItem(CONTACT_SUBMITTED_KEY, "1");
+    window.sessionStorage.setItem(CONTACT_SUBMITTED_KEY, String(Date.now()));
   } catch {
     // Ignore storage errors (e.g. private browsing restrictions)
   }

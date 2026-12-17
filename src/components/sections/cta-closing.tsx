@@ -36,8 +36,11 @@ export function CtaClosing({
         />
       </div>
       <section className="bg-linear-to-r from-neutral-50 to-neutral-400/25 pt-10 pb-30">
-        <Container size="default" className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="flex justify-center lg:justify-start">
+        <Container
+          size="default"
+          className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-center lg:gap-12"
+        >
+          <div className="flex shrink-0 justify-center">
             <Image
               src={imageSrc}
               alt={imageAlt}
@@ -52,7 +55,7 @@ export function CtaClosing({
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-4 max-w-md text-base leading-7 text-neutral-700">
+              <p className="mt-4 text-base leading-7 text-neutral-700">
                 {subtitle}
               </p>
             )}

@@ -15,7 +15,7 @@
   },
   "serviceDescriptions": {
     "ai": "<medium>Prediksi</medium> dan <medium>otomatisasi</medium> pekerjaan seperti membaca laporan, memilih dokumen, dan menjawab pertanyaan layanan.",
-    "bigData": "Data historis yang lengkap, bersih, dan terhubung, <medium>siap dipakai untuk keputusan</medium>.",
+    "bigData": "<medium>Data historis</medium> yang lengkap, bersih, dan terhubung, siap dipakai untuk keputusan.",
     "cloud": "<medium>Pengelolaan dan pemantauan</medium> cloud AWS supaya sistem andal, aman, dan biayanya terkendali.",
     "software": "<medium>Aplikasi</medium> yang dibangun bersama mitra terpercaya, dengan VeloCT sebagai satu penanggung jawab."
   },

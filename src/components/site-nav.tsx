@@ -55,7 +55,7 @@ export function DesktopNav() {
               className={`relative block px-3 py-2 transition-colors duration-200 ${
                 pathname === item.href
                   ? "font-semibold text-neutral-900 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-linear-to-r after:from-red-500 after:via-red-700 after:to-red-600 after:content-['']"
-                  : "font-medium text-neutral-600 hover:font-bold hover:text-red-700"
+                  : "font-medium text-neutral-600 hover:text-red-700"
               }`}
             >
               {t(`nav.${item.key}`)}

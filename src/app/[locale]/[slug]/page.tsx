@@ -303,7 +303,7 @@ export default async function SlugPage({ params }: Props) {
               <h2 className="text-3xl font-semibold text-neutral-900 md:text-[36px]">
                 {t("logoLabel")}
               </h2>
-              <p className="mt-4 max-w-3xl text-lg leading-8 text-neutral-900">
+              <p className="mt-4 text-lg leading-8 text-neutral-900">
                 {t("logoText")}
               </p>
               <ul className="mt-8 flex flex-col gap-2">
@@ -455,7 +455,7 @@ export default async function SlugPage({ params }: Props) {
               {teamMembers.map((member, index) => (
                 <li
                   key={member.id}
-                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 lg:grid lg:grid-cols-[96px_1fr] lg:content-start lg:items-start lg:gap-x-3 lg:gap-y-2.5 lg:p-3.5 xl:grid-cols-[124px_1fr] xl:gap-x-4 xl:p-4"
+                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 lg:grid lg:grid-cols-[112px_1fr] lg:grid-rows-[auto_1fr] lg:content-start lg:items-start lg:gap-x-3 lg:gap-y-2.5 lg:p-3.5 xl:grid-cols-[124px_1fr] xl:gap-x-4 xl:p-4"
                 >
                   <div
                     className="relative w-[160px] overflow-hidden rounded-[12px] bg-neutral-300 lg:col-start-1 lg:row-start-1 lg:w-full"
@@ -465,7 +465,7 @@ export default async function SlugPage({ params }: Props) {
                       src={TEAM_PHOTOS[member.id]}
                       alt={member.name}
                       fill
-                      sizes="(min-width: 1280px) 124px, (min-width: 1024px) 96px, 160px"
+                      sizes="(min-width: 1280px) 124px, (min-width: 1024px) 112px, 160px"
                       className="object-cover object-[center_35%]"
                     />
                   </div>
@@ -783,7 +783,7 @@ export default async function SlugPage({ params }: Props) {
               <h1 className="text-4xl font-bold leading-tight tracking-tight text-neutral-900 md:text-5xl lg:text-[64px] lg:leading-[1.15]">
                 {t("heading")}
               </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-900 md:text-xl lg:text-[20px] lg:leading-8">
+              <p className="mt-6 text-lg leading-relaxed text-neutral-900 md:text-xl lg:text-[20px] lg:leading-8">
                 {t("subtitle")}{" "}
                 <span className="font-semibold text-red-700">
                   {t("subtitleHighlight")}

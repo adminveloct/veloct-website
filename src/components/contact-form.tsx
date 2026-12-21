@@ -9,21 +9,19 @@ import { CheckCircleIcon } from "@/components/icons";
 const CONTACT_SUBMITTED_KEY = "veloct_contact_submitted";
 const CONTACT_SUBMITTED_TTL_MS = 5 * 60 * 1000;
 
-function hasContactSubmitted(): boolean {
+function getRemainingSubmittedMs(): number {
   try {
     const raw = window.sessionStorage.getItem(CONTACT_SUBMITTED_KEY);
-    if (!raw) return false;
+    if (!raw) return 0;
     const submittedAt = Number(raw);
-    if (
-      !Number.isFinite(submittedAt) ||
-      Date.now() - submittedAt > CONTACT_SUBMITTED_TTL_MS
-    ) {
+    const remaining = CONTACT_SUBMITTED_TTL_MS - (Date.now() - submittedAt);
+    if (!Number.isFinite(submittedAt) || remaining <= 0) {
       window.sessionStorage.removeItem(CONTACT_SUBMITTED_KEY);
-      return false;
+      return 0;
     }
-    return true;
+    return remaining;
   } catch {
-    return false;
+    return 0;
   }
 }
 
@@ -111,7 +109,7 @@ export default function ContactForm({
 
   useEffect(() => {
     const rafId = requestAnimationFrame(() => {
-      if (hasContactSubmitted()) {
+      if (getRemainingSubmittedMs() > 0) {
         setIsSubmitted(true);
       }
     });
@@ -133,6 +131,25 @@ export default function ContactForm({
       ignore = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (!isSubmitted) return;
+
+    const remaining = getRemainingSubmittedMs();
+    if (remaining <= 0) {
+      const rafId = requestAnimationFrame(() => {
+        setIsSubmitted(false);
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    const timerId = window.setTimeout(() => {
+      clearContactSubmitted();
+      setIsSubmitted(false);
+    }, remaining);
+
+    return () => window.clearTimeout(timerId);
+  }, [isSubmitted]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

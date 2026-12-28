@@ -1,6 +1,6 @@
 {
   "metaTitle": "Services & Products — VeloCT",
-  "metaDescription": "VeloCT technology services and products: AI, Big Data, Cloud AWS, and Software ready for government and industry.",
+  "metaDescription": "VeloCT technology services and products: AI, Big Data, Infrastructure and IoT, and Software ready for government and industry.",
   "heading": "Services/Products",
   "description": "AI only works when the data is complete and the infrastructure is reliable. That is why we build all three, then add the software that connects them to daily work.",
   "roleHeading": "What is our role in solving client problems?",
@@ -21,9 +21,9 @@
     },
     {
       "key": "cloud",
-      "category": "Cloud AWS",
-      "problem": "Cloud systems fail, lack security, or overrun their budget.",
-      "solution": "AWS management and monitoring so systems stay reliable, secure, and cost-controlled.",
+      "category": "Infrastructure and IoT",
+      "problem": "Field conditions go unmonitored, and cloud systems fail, lack security, or overrun their budget.",
+      "solution": "IoT sensors and devices that send field data in real time, plus AWS management and monitoring so systems stay reliable, secure, and cost-controlled.",
       "partnerNote": "VeloCT is an AWS Partner Network member."
     },
     {
@@ -60,7 +60,7 @@
     "all": "All",
     "ai": "AI",
     "bigData": "Big Data",
-    "infrastructure": "Infrastructure",
+    "infrastructure": "Infrastructure and IoT",
     "software": "Software"
   },
   "showMore": "Show More",

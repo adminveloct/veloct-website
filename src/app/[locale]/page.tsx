@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { getSlug } from "@/i18n/pages";
 import { Container } from "@/components/ui/container";
 import { Hero } from "@/components/sections/hero";
+import HeroTechVisual from "@/components/hero-tech-visual";
 import { CtaClosing } from "@/components/sections/cta-closing";
 import { ArrowRightIcon } from "@/components/icons";
 
@@ -88,6 +89,11 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const cloudAnchor = locale === "en" ? "infrastructure-iot" : "infrastruktur-iot";
+  const serviceAnchors: Record<string, string> = {
+    ...SERVICE_ANCHORS,
+    cloud: cloudAnchor,
+  };
   const servicesSectionId = locale === "id" ? "layanan" : "services";
 
   const t = await getTranslations({ locale, namespace: "home" });
@@ -108,8 +114,9 @@ export default async function HomePage({ params }: Props) {
         })}
         ctaText={t("button")}
         ctaHref={`/${getSlug("services-products", locale)}`}
-        imageSrc="/images/foto-tim.webp"
-        imageAlt={t("heroImageAlt")}
+        visual={
+          <HeroTechVisual locale={locale} ariaLabel={t("heroImageAlt")} />
+        }
         scrollHintText={t("scrollHint")}
         scrollHintHref={`#${servicesSectionId}`}
       />
@@ -137,8 +144,9 @@ export default async function HomePage({ params }: Props) {
             {SERVICE_KEYS.map((key, index) => (
               <Link
                 key={key}
-                href={`/${getSlug("services-products", locale)}#${SERVICE_ANCHORS[key]}`}
-                className={`group flex flex-col gap-4 rounded-[16px] border border-neutral-200/70 bg-white p-5 shadow-[0px_4px_12px_0px_rgba(0,0,0,0.08)] transition-[translate,transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0px_10px_20px_0px_rgba(0,0,0,0.25)] md:gap-5 ${SERVICE_TOP_OFFSETS[index] ?? ""
+                href={`/${getSlug("services-products", locale)}#${serviceAnchors[key]}`}
+                style={{ animationDelay: `${index * 90}ms` }}
+                className={`animate-fade-up group flex flex-col gap-4 rounded-[16px] border border-neutral-200/70 bg-white p-5 shadow-[0px_4px_12px_0px_rgba(0,0,0,0.08)] transition-[translate,transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0px_10px_20px_0px_rgba(0,0,0,0.25)] md:gap-5 ${SERVICE_TOP_OFFSETS[index] ?? ""
                   }`}
               >
                 <div className="aspect-[4/3] overflow-hidden rounded-xl bg-mint-100">

@@ -5,18 +5,18 @@
   "description": "We design and build infrastructure, data, and AI for government and industry, and stay until <bold>the benefits are felt</bold>.",
   "button": "See More",
   "scrollHint": "Explore more",
-  "heroImageAlt": "PT Velo Citra Teknologi team photo",
+  "heroImageAlt": "VeloCT AI, Big Data, Cloud, and IoT technology illustration",
   "servicesTitle": "Four services, from data to applications",
   "services": {
     "ai": "AI",
     "bigData": "Big Data",
-    "cloud": "Cloud AWS",
+    "cloud": "Infrastructure and IoT",
     "software": "Software"
   },
   "serviceDescriptions": {
     "ai": "<medium>Prediction</medium> and <medium>automation</medium> of work such as reading reports, selecting documents, and answering service queries.",
     "bigData": "Complete, clean, and connected <medium>historical data</medium>, ready for decision-making.",
-    "cloud": "AWS cloud <medium>management and monitoring</medium> to keep systems reliable, secure, and costs under control.",
+    "cloud": "<medium>IoT sensors</medium> and <medium>AWS cloud</medium> that are reliable, secure, and cost-controlled, where data starts and lives.",
     "software": "<medium>Applications</medium> built with trusted partners, with VeloCT as the single party responsible."
   },
   "serviceCardCta": "See More",

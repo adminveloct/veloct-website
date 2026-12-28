@@ -5,18 +5,18 @@
   "description": "Kami merancang dan membangun infrastruktur, data, dan AI untuk pemerintah dan industri, sampai <bold>manfaatnya terasa</bold>.",
   "button": "Selengkapnya",
   "scrollHint": "Jelajahi Lebih Lanjut",
-  "heroImageAlt": "Foto tim PT Velo Citra Teknologi",
+  "heroImageAlt": "Ilustrasi teknologi AI, Big Data, Cloud, dan IoT VeloCT",
   "servicesTitle": "Empat layanan, dari data sampai aplikasi",
   "services": {
     "ai": "AI",
     "bigData": "Big Data",
-    "cloud": "Cloud AWS",
+    "cloud": "Infrastruktur dan IoT",
     "software": "Software"
   },
   "serviceDescriptions": {
     "ai": "<medium>Prediksi</medium> dan <medium>otomatisasi</medium> pekerjaan seperti membaca laporan, memilih dokumen, dan menjawab pertanyaan layanan.",
     "bigData": "<medium>Data historis</medium> yang lengkap, bersih, dan terhubung, siap dipakai untuk keputusan.",
-    "cloud": "<medium>Pengelolaan dan pemantauan</medium> cloud AWS supaya sistem andal, aman, dan biayanya terkendali.",
+    "cloud": "<medium>Sensor IoT</medium> dan <medium>cloud AWS</medium> yang andal, aman, dan biayanya terkendali, sebagai sumber dan rumah data.",
     "software": "<medium>Aplikasi</medium> yang dibangun bersama mitra terpercaya, dengan VeloCT sebagai satu penanggung jawab."
   },
   "serviceCardCta": "Lihat Selengkapnya",

@@ -66,6 +66,22 @@ describe("parseCertifications", () => {
     expect(formatCertification("AWS AI Practitioner (2026)", "en")).toBe(
       "AI Certification from AWS",
     );
+    expect(
+      parseCertifications(
+        "AWS Cloud Practitioner 2026. AWS AI Practitioner 2026. AWS Certified CloudOps Engineer - Associate",
+        "id",
+      ),
+    ).toEqual([
+      "Sertifikasi Cloud dari AWS",
+      "Sertifikasi AI dari AWS",
+      "Sertifikasi CloudOps dari AWS",
+    ]);
+    expect(
+      formatCertification(
+        "AWS Certified CloudOps Engineer - Associate",
+        "en",
+      ),
+    ).toBe("CloudOps Certification from AWS");
   });
 });
 

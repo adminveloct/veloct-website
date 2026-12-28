@@ -11,6 +11,7 @@ import ContactForm from "@/components/contact-form";
 import ContactFaq from "@/components/contact-faq";
 import type { FaqItem } from "@/components/contact-faq";
 import PrivacyToc from "@/components/privacy-toc";
+import PatentSpeedDemo from "@/components/patent-speed-demo";
 import { Container } from "@/components/ui/container";
 import { CtaClosing } from "@/components/sections/cta-closing";
 
@@ -371,6 +372,30 @@ export default async function SlugPage({ params }: Props) {
                 {t("valuesBannerText")}
               </p>
             </div>
+
+            <div
+              id="paten"
+              className="mt-12 flex flex-col gap-10 rounded-[20px] border border-neutral-200/80 bg-neutral-100 p-6 md:mt-16 md:p-10 lg:flex-row lg:items-center lg:gap-12"
+            >
+              <div className="flex-1">
+                <span className="inline-flex rounded-xl bg-mint-300 px-4 py-1.5 text-sm font-semibold text-neutral-900">
+                  {t("patentLabel")}
+                </span>
+                <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight text-neutral-900 md:text-3xl lg:text-[38px]">
+                  {t("patentTitle")}
+                </h2>
+                <p className="mt-3 text-base leading-7 text-neutral-800 md:text-lg md:leading-8">
+                  {t("patentBody")}
+                </p>
+                <p className="mt-4 text-xs font-medium text-neutral-600 md:text-sm">
+                  {t("patentMeta")}
+                </p>
+              </div>
+
+              <div className="flex-1">
+                <PatentSpeedDemo locale={locale} />
+              </div>
+            </div>
           </Container>
         </section>
 
@@ -573,7 +598,7 @@ export default async function SlugPage({ params }: Props) {
                   const roleAnchorMap: Record<string, string> = {
                     ai: "ai",
                     bigData: "big-data",
-                    cloud: "cloud-aws",
+                    cloud: locale === "en" ? "infrastructure-iot" : "infrastruktur-iot",
                     software: "software",
                   };
                   return (

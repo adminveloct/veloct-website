@@ -96,7 +96,13 @@ function LayerLabel({
       <text x={CX + W + 30} y={y} fontSize="19" fontWeight="600" fill="#222">
         {title}
       </text>
-      <text x={CX + W + 30} y={y + 22} fontSize="14" fill="#555">
+      <text
+        x={CX + W + 30}
+        y={y + 22}
+        fontSize="14"
+        fill="#555"
+        className="hidden sm:block"
+      >
         {subtitle}
       </text>
     </>

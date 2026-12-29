@@ -52,6 +52,10 @@
   --color-sun-200: #f8e299;
   --color-sun-500: #f2b705;
 
+  /* Option B palette accents */
+  --color-indigo-700: #3d3a9e;
+  --color-ocean-700: #0e6a99;
+
   /* Legacy aliases for backward compatibility */
   --color-blush: var(--color-red-50);
   --color-blush-deep: var(--color-red-100);

@@ -204,9 +204,11 @@ export default async function SlugPage({ params }: Props) {
                 yellow: (chunks) => (
                   <span className="text-sun-500">{chunks}</span>
                 ),
-                red: (chunks) => <span className="text-red-500">{chunks}</span>,
-                green: (chunks) => (
-                  <span className="text-forest-500">{chunks}</span>
+                indigo: (chunks) => (
+                  <span className="text-indigo-700">{chunks}</span>
+                ),
+                ocean: (chunks) => (
+                  <span className="text-ocean-700">{chunks}</span>
                 ),
               })}
             </p>

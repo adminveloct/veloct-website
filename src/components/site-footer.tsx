@@ -67,7 +67,7 @@ export default async function SiteFooter({ locale }: Props) {
           <div className="flex justify-center md:block md:w-fit">
             <div className="inline-block">
               <Image
-                src="/images/logo-veloct.png"
+                src="/images/logo-veloct-black-white.png"
                 alt="VeloCT"
                 width={152}
                 height={100}

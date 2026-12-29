@@ -1,6 +1,6 @@
 {
   "metaTitle": "Layanan & Produk — VeloCT",
-  "metaDescription": "Layanan dan produk teknologi VeloCT: AI, Big Data, Cloud AWS, dan Software yang siap dipakai untuk instansi pemerintah dan industri.",
+  "metaDescription": "Layanan dan produk teknologi VeloCT: AI, Big Data, Infrastruktur dan IoT, serta Software yang siap dipakai untuk instansi pemerintah dan industri.",
   "heading": "Layanan/Produk",
   "description": "AI hanya bekerja bila datanya lengkap dan infrastrukturnya andal. Karena itu kami membangun ketiganya, lalu menambahkan software yang menghubungkannya ke pekerjaan sehari-hari.",
   "roleHeading": "Bagaimana peran kami dalam menyelesaikan masalah klien?",
@@ -21,9 +21,9 @@
     },
     {
       "key": "cloud",
-      "category": "Cloud AWS",
-      "problem": "Sistem di cloud sering bermasalah, kurang aman, atau biayanya membengkak.",
-      "solution": "Pengelolaan dan pemantauan cloud AWS supaya sistem andal, aman, dan biayanya terkendali.",
+      "category": "Infrastruktur dan IoT",
+      "problem": "Kondisi di lapangan tidak terpantau, dan sistem di cloud sering bermasalah, kurang aman, atau biayanya membengkak.",
+      "solution": "Sensor dan perangkat IoT yang mengirim data dari lapangan secara real-time, serta pengelolaan dan pemantauan cloud AWS supaya sistem andal, aman, dan biayanya terkendali.",
       "partnerNote": "VeloCT anggota AWS Partner Network."
     },
     {
@@ -60,7 +60,7 @@
     "all": "Semua",
     "ai": "AI",
     "bigData": "Big Data",
-    "infrastructure": "Infrastruktur",
+    "infrastructure": "Infrastruktur dan IoT",
     "software": "Software"
   },
   "showMore": "Tampilkan Lebih Banyak",

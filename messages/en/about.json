@@ -60,5 +60,9 @@
   "teamCertLabel": "Certifications",
   "teamSkillsLabel": "Primary Expertise",
   "teamBioLabel": "Short Bio",
-  "teamLinkedin": "LinkedIn"
+  "teamLinkedin": "LinkedIn",
+  "patentLabel": "Registered Patent",
+  "patentTitle": "Vehicle Speed Management System Patent",
+  "patentBody": "VeloCT holds a simple patent for a system that measures vehicle speed on public roads and shows it to drivers against the speed limit for that road. Speed data is collected, analysed, and mapped, raising drivers' safety awareness and giving road authorities traffic data they can act on.",
+  "patentMeta": "Patent holder PT Velo Citra Teknologi. Patent No. IDS000009877, DGIP Indonesia. Valid until 2033."
 }

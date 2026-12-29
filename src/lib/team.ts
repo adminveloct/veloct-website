@@ -52,6 +52,12 @@ export function formatCertification(raw: string, locale: string): string {
     return isEn ? "AI Certification from AWS" : "Sertifikasi AI dari AWS";
   }
 
+  if (lower.includes("aws") && lower.includes("cloudops")) {
+    return isEn
+      ? "CloudOps Certification from AWS"
+      : "Sertifikasi CloudOps dari AWS";
+  }
+
   if (lower.includes("aws") && lower.includes("cloud")) {
     return isEn ? "Cloud Certification from AWS" : "Sertifikasi Cloud dari AWS";
   }

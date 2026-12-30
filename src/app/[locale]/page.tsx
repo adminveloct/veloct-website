@@ -7,6 +7,8 @@ import { getSlug } from "@/i18n/pages";
 import { Container } from "@/components/ui/container";
 import { Hero } from "@/components/sections/hero";
 import HeroTechVisual from "@/components/hero-tech-visual";
+import SectionDivider from "@/components/section-divider";
+import Reveal from "@/components/reveal";
 import { CtaClosing } from "@/components/sections/cta-closing";
 import { ArrowRightIcon } from "@/components/icons";
 
@@ -121,34 +123,34 @@ export default async function HomePage({ params }: Props) {
         scrollHintHref={`#${servicesSectionId}`}
       />
 
-      <div aria-hidden="true" className="relative">
-        <Image
-          src="/images/Frame1.png"
-          alt=""
-          width={2880}
-          height={400}
-          sizes="100vw"
-          className="block h-auto w-full"
-        />
-      </div>
+      <SectionDivider
+        topColor="#fbe2dd"
+        bottomColor="#fbe2dd"
+        stairColors={["#b5e5ca", "#d9eedf"]}
+      />
 
       <section
         id={servicesSectionId}
         className="bg-linear-to-b from-mint via-mint to-mint-50 py-16 md:py-20"
       >
         <Container size="default">
-          <h2 className="text-center text-3xl font-semibold tracking-tight text-neutral-900 md:text-4xl">
-            {t("servicesTitle")}
-          </h2>
+          <Reveal effect="naik">
+            <h2 className="text-center text-3xl font-semibold tracking-tight text-neutral-900 md:text-4xl">
+              {t("servicesTitle")}
+            </h2>
+          </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
             {SERVICE_KEYS.map((key, index) => (
-              <Link
+              <Reveal
                 key={key}
-                href={`/${getSlug("services-products", locale)}#${serviceAnchors[key]}`}
-                style={{ animationDelay: `${index * 90}ms` }}
-                className={`animate-fade-up group flex flex-col gap-4 rounded-[16px] border border-neutral-200/70 bg-white p-5 shadow-[0px_4px_12px_0px_rgba(0,0,0,0.08)] transition-[translate,transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0px_10px_20px_0px_rgba(0,0,0,0.25)] md:gap-5 ${SERVICE_TOP_OFFSETS[index] ?? ""
-                  }`}
+                effect="pop"
+                delay={index * 90}
+                className={SERVICE_TOP_OFFSETS[index] ?? ""}
               >
+                <Link
+                  href={`/${getSlug("services-products", locale)}#${serviceAnchors[key]}`}
+                  className="group flex flex-col gap-4 rounded-[16px] border border-neutral-200/70 bg-white p-5 shadow-[0px_4px_12px_0px_rgba(0,0,0,0.08)] transition-[translate,transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0px_10px_20px_0px_rgba(0,0,0,0.25)] md:gap-5"
+                >
                 <div className="aspect-[4/3] overflow-hidden rounded-xl bg-mint-100">
                   <Image
                     src={SERVICE_IMAGES[key]}
@@ -177,21 +179,18 @@ export default async function HomePage({ params }: Props) {
                   <ArrowRightIcon size={18} />
                 </span>
               </Link>
+            </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      <div aria-hidden="true" className="relative">
-        <Image
-          src="/images/Frame2.png"
-          alt=""
-          width={2880}
-          height={400}
-          sizes="100vw"
-          className="block h-auto w-full"
-        />
-      </div>
+      <SectionDivider
+        topColor="#f4faf6"
+        bottomColor="#f4faf6"
+        stairColors={["#fcefb8", "#fcefb8"]}
+        flipX
+      />
 
       <section className="bg-sun py-16 md:py-20">
         <Container size="default" className="grid items-center gap-10 lg:grid-cols-2">
@@ -204,49 +203,53 @@ export default async function HomePage({ params }: Props) {
                 bold: (chunks) => <strong className="font-bold">{chunks}</strong>,
               })}
             </p>
-            <Link
-              href={`/${getSlug("services-products", locale)}#${locale === "id" ? "proyek" : "projects"}`}
-              className="btn-flame mt-6 flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 sm:inline-flex sm:w-auto"
-            >
-              {t("workCta")}
-              <ArrowRightIcon size={18} />
-            </Link>
+            <Reveal effect="pop" delay={200}>
+              <Link
+                href={`/${getSlug("services-products", locale)}#${locale === "id" ? "proyek" : "projects"}`}
+                className="btn-flame mt-6 flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 sm:inline-flex sm:w-auto"
+              >
+                {t("workCta")}
+                <ArrowRightIcon size={18} />
+              </Link>
+            </Reveal>
           </div>
           <ul className="flex flex-col gap-2">
-            {projects.map((project) => (
-              <li
+            {projects.map((project, index) => (
+              <Reveal
                 key={`${project.year}-${project.label}`}
-                className="flex items-center gap-6 rounded-lg bg-white px-5 py-3.5 shadow-sm"
+                effect="turun"
+                delay={index * 110}
               >
-                <span className="shrink-0 text-sm text-neutral-600">
-                  {project.year}
-                </span>
-                <span className="shrink-0 text-sm font-bold text-neutral-900">
-                  {project.tag}
-                </span>
-                <span className="text-sm text-neutral-700">{project.label}</span>
-              </li>
+                <li className="flex items-center gap-6 rounded-lg bg-white px-5 py-3.5 shadow-sm">
+                  <span className="shrink-0 text-sm text-neutral-600">
+                    {project.year}
+                  </span>
+                  <span className="shrink-0 text-sm font-bold text-neutral-900">
+                    {project.tag}
+                  </span>
+                  <span className="text-sm text-neutral-700">{project.label}</span>
+                </li>
+              </Reveal>
             ))}
           </ul>
         </Container>
       </section>
 
-      <div aria-hidden="true" className="relative">
-        <Image
-          src="/images/Frame3.png"
-          alt=""
-          width={2880}
-          height={400}
-          sizes="100vw"
-          className="block h-auto w-full"
-        />
-      </div>
+      <SectionDivider
+        topColor="#fbfbfa"
+        bottomColor="#fbfbfa"
+        stairColors={["#fcefb8", "#fcefb8"]}
+        flipX
+        flipY
+      />
 
       <section className="bg-neutral-50 py-16 md:py-20">
         <Container size="default">
-          <h2 className="text-center text-3xl font-semibold tracking-tight text-neutral-900 md:text-4xl">
-            {t("partnersTitle")}
-          </h2>
+          <Reveal effect="naik">
+            <h2 className="text-center text-3xl font-semibold tracking-tight text-neutral-900 md:text-4xl">
+              {t("partnersTitle")}
+            </h2>
+          </Reveal>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
             {PARTNER_LOGOS.map((logo) => (
               <Image

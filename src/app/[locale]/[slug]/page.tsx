@@ -12,6 +12,8 @@ import ContactFaq from "@/components/contact-faq";
 import type { FaqItem } from "@/components/contact-faq";
 import PrivacyToc from "@/components/privacy-toc";
 import PatentSpeedDemo from "@/components/patent-speed-demo";
+import SectionDivider from "@/components/section-divider";
+import Reveal from "@/components/reveal";
 import { Container } from "@/components/ui/container";
 import { CtaClosing } from "@/components/sections/cta-closing";
 
@@ -183,35 +185,34 @@ export default async function SlugPage({ params }: Props) {
           </Container>
         </section>
 
-        <div aria-hidden="true" className="relative">
-          <Image
-            src="/images/Frame4.png"
-            alt=""
-            width={5760}
-            height={800}
-            sizes="100vw"
-            className="block h-auto w-full"
-          />
-        </div>
+        <SectionDivider
+          topColor="#fbfbfa"
+          bottomColor="#fbfbfa"
+          stairColors={["#fbfbfa", "#fbfbfa"]}
+        />
 
         <section className="py-20 md:py-28">
           <Container size="default">
-            <h2 className="text-xl font-bold text-neutral-900 md:text-2xl">
-              {t("visionLabel")}
-            </h2>
-            <p className="mt-8 text-3xl font-semibold leading-tight tracking-tight text-neutral-900 md:mt-12 md:text-5xl lg:mt-16 lg:text-[56px] lg:leading-[1.15]">
-              {t.rich("visionText", {
-                yellow: (chunks) => (
-                  <span className="text-sun-500">{chunks}</span>
-                ),
-                indigo: (chunks) => (
-                  <span className="text-indigo-700">{chunks}</span>
-                ),
-                ocean: (chunks) => (
-                  <span className="text-ocean-700">{chunks}</span>
-                ),
-              })}
-            </p>
+            <Reveal effect="naik">
+              <h2 className="text-xl font-bold text-neutral-900 md:text-2xl">
+                {t("visionLabel")}
+              </h2>
+            </Reveal>
+            <Reveal effect="naik" delay={140}>
+              <p className="mt-8 text-3xl font-semibold leading-tight tracking-tight text-neutral-900 md:mt-12 md:text-5xl lg:mt-16 lg:text-[56px] lg:leading-[1.15]">
+                {t.rich("visionText", {
+                  yellow: (chunks) => (
+                    <span className="text-sun-500">{chunks}</span>
+                  ),
+                  indigo: (chunks) => (
+                    <span className="text-indigo-700">{chunks}</span>
+                  ),
+                  ocean: (chunks) => (
+                    <span className="text-ocean-700">{chunks}</span>
+                  ),
+                })}
+              </p>
+            </Reveal>
           </Container>
         </section>
 
@@ -228,9 +229,11 @@ export default async function SlugPage({ params }: Props) {
             <p className="text-xl font-bold text-white md:text-2xl">
               {t("motoLabel")}
             </p>
-            <p className="mt-5 text-[40px] font-bold leading-none tracking-tight text-white md:mt-6 md:text-[64px] lg:text-[72px] xl:text-[96px] min-[1440px]:text-[112px]">
-              {t("motoLine1")}
-            </p>
+            <Reveal effect="kiri">
+              <p className="mt-5 text-[40px] font-bold leading-none tracking-tight text-white md:mt-6 md:text-[64px] lg:text-[72px] xl:text-[96px] min-[1440px]:text-[112px]">
+                {t("motoLine1")}
+              </p>
+            </Reveal>
             <Image
               src="/images/elemen-moto1.png"
               alt=""
@@ -239,45 +242,43 @@ export default async function SlugPage({ params }: Props) {
               height={32}
               className="mt-6 h-2 w-full md:mt-16 md:h-[10px]"
             />
-            <p className="mt-6 text-right text-[40px] font-bold leading-none tracking-tight text-white md:mt-16 md:text-[64px] lg:text-[72px] xl:text-[96px] min-[1440px]:text-[112px]">
-              {t("motoLine2")}
-            </p>
+            <Reveal effect="kanan" delay={140}>
+              <p className="mt-6 text-right text-[40px] font-bold leading-none tracking-tight text-white md:mt-16 md:text-[64px] lg:text-[72px] xl:text-[96px] min-[1440px]:text-[112px]">
+                {t("motoLine2")}
+              </p>
+            </Reveal>
           </div>
         </section>
 
         <section className="pb-14 pt-14 md:pb-20 md:pt-20">
           <Container size="default" className="grid gap-8 md:grid-cols-[180px_1fr] md:gap-x-10 lg:gap-x-14">
-            <h2 className="text-3xl font-bold text-neutral-900 md:pt-8 lg:text-[40px]">
-              {t("missionLabel")}
-            </h2>
+            <Reveal effect="naik">
+              <h2 className="text-3xl font-bold text-neutral-900 md:pt-8 lg:text-[40px]">
+                {t("missionLabel")}
+              </h2>
+            </Reveal>
             <ul className="flex flex-col gap-2">
               {missionItems.map((item, index) => (
-                <li
-                  key={item}
-                  className="flex gap-1.5 md:items-center md:gap-6"
-                >
-                  <span className="flex w-12 shrink-0 items-center justify-center bg-neutral-900 text-2xl font-bold text-white md:h-32 md:w-[113px] md:rounded-full md:text-4xl">
-                    {index + 1}
-                  </span>
-                  <p className="flex-1 bg-neutral-100 px-4 py-4 text-base leading-7 text-neutral-900 md:rounded-md md:px-8 md:py-6 md:text-[20px] md:leading-8">
-                    {item}
-                  </p>
-                </li>
+                <Reveal key={item} effect="naik" delay={index * 70}>
+                  <li className="flex gap-1.5 md:items-center md:gap-6">
+                    <span className="flex w-12 shrink-0 items-center justify-center bg-neutral-900 text-2xl font-bold text-white md:h-32 md:w-[113px] md:rounded-full md:text-4xl">
+                      {index + 1}
+                    </span>
+                    <p className="flex-1 bg-neutral-100 px-4 py-4 text-base leading-7 text-neutral-900 md:rounded-md md:px-8 md:py-6 md:text-[20px] md:leading-8">
+                      {item}
+                    </p>
+                  </li>
+                </Reveal>
               ))}
             </ul>
           </Container>
         </section>
 
-        <div aria-hidden="true" className="relative">
-          <Image
-            src="/images/Frame5.png"
-            alt=""
-            width={5760}
-            height={800}
-            sizes="100vw"
-            className="block h-auto w-full"
-          />
-        </div>
+        <SectionDivider
+          variant="data"
+          topColor="#fbfbfa"
+          bottomColor="#fbfbfa"
+        />
 
         <section className="pb-14 pt-14 md:pb-20 md:pt-24">
           <Container size="default">
@@ -311,87 +312,97 @@ export default async function SlugPage({ params }: Props) {
               </p>
               <ul className="mt-8 flex flex-col gap-2">
                 {logoItems.map((item, index) => (
-                  <li
+                  <Reveal
                     key={item.name}
-                    className={`flex flex-col gap-2 px-6 py-5 sm:flex-row sm:items-center sm:gap-10 sm:px-8 sm:py-6 ${LOGO_ROW_BACKGROUNDS[index]}`}
+                    effect="turun"
+                    delay={index * 110}
                   >
-                    <span className="flex items-center gap-4 sm:contents">
-                      <span
-                        aria-hidden="true"
-                        className={`h-[18px] w-[18px] shrink-0 rounded-[2px] ${LOGO_SWATCHES[index]}`}
-                      />
-                      <span className="text-xl font-bold text-neutral-900 sm:w-40 sm:shrink-0 sm:text-2xl">
-                        {item.name}
+                    <li
+                      className={`flex flex-col gap-2 px-6 py-5 sm:flex-row sm:items-center sm:gap-10 sm:px-8 sm:py-6 ${LOGO_ROW_BACKGROUNDS[index]}`}
+                    >
+                      <span className="flex items-center gap-4 sm:contents">
+                        <span
+                          aria-hidden="true"
+                          className={`h-[18px] w-[18px] shrink-0 rounded-[2px] ${LOGO_SWATCHES[index]}`}
+                        />
+                        <span className="text-xl font-bold text-neutral-900 sm:w-40 sm:shrink-0 sm:text-2xl">
+                          {item.name}
+                        </span>
                       </span>
-                    </span>
-                    <span className="text-lg leading-8 text-neutral-900 sm:text-2xl">
-                      {item.meaning}
-                    </span>
-                  </li>
+                      <span className="text-lg leading-8 text-neutral-900 sm:text-2xl">
+                        {item.meaning}
+                      </span>
+                    </li>
+                  </Reveal>
                 ))}
               </ul>
             </div>
           </Container>
         </section>
 
-        <div aria-hidden="true" className="relative">
-          <Image
-            src="/images/Frame4.png"
-            alt=""
-            width={5760}
-            height={800}
-            sizes="100vw"
-            className="block h-auto w-full"
-          />
-        </div>
+        <SectionDivider
+          topColor="#fbfbfa"
+          bottomColor="#fbfbfa"
+          stairColors={["#fbfbfa", "#fbfbfa"]}
+          flipX
+        />
 
         <section className="pb-14 pt-14 md:pb-20 md:pt-20">
           <Container size="default">
-            <h2 className="text-3xl font-semibold text-neutral-900 md:text-[40px]">
-              {t("valuesLabel")}
-            </h2>
+            <Reveal effect="naik">
+              <h2 className="text-3xl font-semibold text-neutral-900 md:text-[40px]">
+                {t("valuesLabel")}
+              </h2>
+            </Reveal>
             <ul className="mt-8 grid gap-0 sm:grid-cols-2 sm:gap-3 lg:mt-12 lg:grid-cols-4 lg:items-end">
               {values.map((item, index) => (
-                <li
-                  key={item.title}
-                  className={`px-6 py-6 ${VALUE_CARD_COLORS[index]} ${VALUE_CARD_HEIGHTS[index]}`}
-                >
-                  <h3 className="text-xl font-bold leading-snug text-neutral-900 md:text-2xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-4 text-base leading-7 text-neutral-900">
-                    {item.text}
-                  </p>
-                </li>
+                <Reveal key={item.title} effect="pop" delay={index * 80}>
+                  <li
+                    className={`px-6 py-6 ${VALUE_CARD_COLORS[index]} ${VALUE_CARD_HEIGHTS[index]}`}
+                  >
+                    <h3 className="text-xl font-bold leading-snug text-neutral-900 md:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-4 text-base leading-7 text-neutral-900">
+                      {item.text}
+                    </p>
+                  </li>
+                </Reveal>
               ))}
             </ul>
 
-            <div className="flex flex-col gap-6 bg-neutral-900 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-8 md:py-12">
-              <p className="text-[40px] font-bold leading-none tracking-tight text-white md:text-7xl lg:text-[80px]">
-                {t("valuesBanner")}
-              </p>
-              <p className="max-w-md text-xl leading-8 text-white md:text-2xl md:leading-9">
-                {t("valuesBannerText")}
-              </p>
-            </div>
+            <Reveal effect="dum">
+              <div className="flex flex-col gap-6 bg-neutral-900 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-8 md:py-12">
+                <p className="text-[40px] font-bold leading-none tracking-tight text-white md:text-7xl lg:text-[80px]">
+                  {t("valuesBanner")}
+                </p>
+                <p className="max-w-md text-xl leading-8 text-white md:text-2xl md:leading-9">
+                  {t("valuesBannerText")}
+                </p>
+              </div>
+            </Reveal>
 
             <div
               id="paten"
               className="mt-12 flex flex-col gap-10 rounded-[20px] border border-neutral-200/80 bg-neutral-100 p-6 md:mt-16 md:p-10 lg:flex-row lg:items-center lg:gap-12"
             >
               <div className="flex-1">
-                <span className="inline-flex rounded-xl bg-mint-300 px-4 py-1.5 text-sm font-semibold text-neutral-900">
-                  {t("patentLabel")}
-                </span>
-                <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight text-neutral-900 md:text-3xl lg:text-[38px]">
-                  {t("patentTitle")}
-                </h2>
-                <p className="mt-3 text-base leading-7 text-neutral-800 md:text-lg md:leading-8">
-                  {t("patentBody")}
-                </p>
-                <p className="mt-4 text-xs font-medium text-neutral-600 md:text-sm">
-                  {t("patentMeta")}
-                </p>
+                <Reveal effect="dum" className="inline-block">
+                  <span className="inline-flex rounded-xl bg-mint-300 px-4 py-1.5 text-sm font-semibold text-neutral-900">
+                    {t("patentLabel")}
+                  </span>
+                </Reveal>
+                <Reveal effect="naik" delay={100}>
+                  <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight text-neutral-900 md:text-3xl lg:text-[38px]">
+                    {t("patentTitle")}
+                  </h2>
+                  <p className="mt-3 text-base leading-7 text-neutral-800 md:text-lg md:leading-8">
+                    {t("patentBody")}
+                  </p>
+                  <p className="mt-4 text-xs font-medium text-neutral-600 md:text-sm">
+                    {t("patentMeta")}
+                  </p>
+                </Reveal>
               </div>
 
               <div className="flex-1">
@@ -401,24 +412,24 @@ export default async function SlugPage({ params }: Props) {
           </Container>
         </section>
 
-        <div aria-hidden="true" className="relative">
-          <Image
-            src="/images/Frame6.png"
-            alt=""
-            width={5760}
-            height={800}
-            sizes="100vw"
-            className="block h-auto w-full"
-          />
-        </div>
+        <SectionDivider
+          topColor="#fbfbfa"
+          bottomColor="#fbfbfa"
+          stairColors={["#fbfbfa", "#fbfbfa"]}
+          flipX
+          flipY
+        />
 
         <section className="pb-16 pt-14 md:pb-24 md:pt-20">
           <Container size="default">
-            <h2 className="text-3xl font-semibold text-neutral-900 md:text-[40px]">
-              {t("teamLabel")}
-            </h2>
+            <Reveal effect="naik">
+              <h2 className="text-3xl font-semibold text-neutral-900 md:text-[40px]">
+                {t("teamLabel")}
+              </h2>
+            </Reveal>
 
-            <article className="mt-8 flex flex-col gap-4 rounded-[20px] bg-mint-100 p-4 md:mt-10 md:grid md:grid-cols-[minmax(0,260px)_1fr] md:items-center md:gap-6 md:p-5 lg:grid-cols-[minmax(0,300px)_1fr]">
+            <Reveal effect="pop">
+              <article className="mt-8 flex flex-col gap-4 rounded-[20px] bg-mint-100 p-4 md:mt-10 md:grid md:grid-cols-[minmax(0,260px)_1fr] md:items-center md:gap-6 md:p-5 lg:grid-cols-[minmax(0,300px)_1fr]">
               <div
                 className="relative w-full max-w-[240px] overflow-hidden rounded-[14px] bg-neutral-100 md:max-w-[260px] lg:max-w-[300px]"
                 style={{ aspectRatio: "519.33 / 440" }}
@@ -477,13 +488,17 @@ export default async function SlugPage({ params }: Props) {
                 )}
               </div>
             </article>
+            </Reveal>
 
             <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
               {teamMembers.map((member, index) => (
-                <li
+                <Reveal
                   key={member.id}
-                  className="flex flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 lg:grid lg:grid-cols-[112px_1fr] lg:grid-rows-[auto_1fr] lg:content-start lg:items-start lg:gap-x-3 lg:gap-y-2.5 lg:p-3.5 xl:grid-cols-[124px_1fr] xl:gap-x-4 xl:p-4"
+                  effect="naik"
+                  delay={(index % 3) * 100}
+                  className="h-full"
                 >
+                  <li className="flex h-full flex-col gap-4 rounded-[20px] bg-neutral-100 p-4 lg:grid lg:grid-cols-[112px_1fr] lg:grid-rows-[auto_1fr] lg:content-start lg:items-start lg:gap-x-3 lg:gap-y-2.5 lg:p-3.5 xl:grid-cols-[124px_1fr] xl:gap-x-4 xl:p-4">
                   <div
                     className="relative w-[160px] overflow-hidden rounded-[12px] bg-neutral-300 lg:col-start-1 lg:row-start-1 lg:w-full"
                     style={{ aspectRatio: "362.67 / 330" }}
@@ -547,7 +562,8 @@ export default async function SlugPage({ params }: Props) {
                       )}
                     </div>
                   )}
-                </li>
+                  </li>
+                </Reveal>
               ))}
             </ul>
           </Container>
@@ -591,12 +607,14 @@ export default async function SlugPage({ params }: Props) {
 
             {/* Peran Section */}
             <div className="mt-16 md:mt-24">
-              <h2 className="text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl lg:text-[40px] lg:leading-[48px]">
-                {t("roleHeading")}
-              </h2>
+              <Reveal effect="naik">
+                <h2 className="text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl lg:text-[40px] lg:leading-[48px]">
+                  {t("roleHeading")}
+                </h2>
+              </Reveal>
 
               <div className="mt-8 flex flex-col gap-6 md:mt-12 md:gap-7">
-                {roles.map((role) => {
+                {roles.map((role, index) => {
                   const roleAnchorMap: Record<string, string> = {
                     ai: "ai",
                     bigData: "big-data",
@@ -604,40 +622,41 @@ export default async function SlugPage({ params }: Props) {
                     software: "software",
                   };
                   return (
-                  <div
-                    key={role.key}
-                    id={roleAnchorMap[role.key] ?? role.key}
-                    className="grid scroll-mt-28 grid-cols-1 gap-3 md:grid-cols-[180px_1fr_1fr] md:items-stretch md:gap-6 lg:grid-cols-[220px_1fr_1fr]"
-                  >
-                    <div className="flex items-center">
-                      <h3 className="text-3xl font-bold tracking-tight text-neutral-900 lg:text-[40px]">
-                        {role.category}
-                      </h3>
-                    </div>
-                    <div className="flex flex-col justify-start bg-red-100 p-6 lg:p-8">
-                      <h4 className="text-base font-bold text-neutral-900 lg:text-[18px]">
-                        {t("problemTitle")}
-                      </h4>
-                      <p className="mt-3 text-sm leading-relaxed text-neutral-900 lg:text-[16px]">
-                        {role.problem}
-                      </p>
-                    </div>
-                    <div className="flex flex-col justify-between bg-mint-100 p-6 lg:p-8">
-                      <div>
+                    <Reveal key={role.key} effect="naik" delay={index * 80}>
+                      <div
+                        id={roleAnchorMap[role.key] ?? role.key}
+                        className="grid scroll-mt-28 grid-cols-1 gap-3 md:grid-cols-[180px_1fr_1fr] md:items-stretch md:gap-6 lg:grid-cols-[220px_1fr_1fr]"
+                      >
+                      <div className="flex min-w-0 items-center">
+                        <h3 className="text-2xl font-bold leading-tight tracking-tight text-neutral-900 md:text-[26px] lg:text-[32px]">
+                          {role.category}
+                        </h3>
+                      </div>
+                      <div className="flex flex-col justify-start bg-red-100 p-6 lg:p-8">
                         <h4 className="text-base font-bold text-neutral-900 lg:text-[18px]">
-                          {t("solutionTitle")}
+                          {t("problemTitle")}
                         </h4>
                         <p className="mt-3 text-sm leading-relaxed text-neutral-900 lg:text-[16px]">
-                          {role.solution}
+                          {role.problem}
                         </p>
                       </div>
-                      {role.partnerNote && (
-                        <p className="mt-4 text-xs font-normal text-neutral-900 lg:text-[15px]">
-                          {role.partnerNote}
-                        </p>
-                      )}
-                    </div>
-                  </div>
+                      <div className="flex flex-col justify-between bg-mint-100 p-6 lg:p-8">
+                        <div>
+                          <h4 className="text-base font-bold text-neutral-900 lg:text-[18px]">
+                            {t("solutionTitle")}
+                          </h4>
+                          <p className="mt-3 text-sm leading-relaxed text-neutral-900 lg:text-[16px]">
+                            {role.solution}
+                          </p>
+                        </div>
+                        {role.partnerNote && (
+                          <p className="mt-4 text-xs font-normal text-neutral-900 lg:text-[15px]">
+                            {role.partnerNote}
+                          </p>
+                        )}
+                      </div>
+                      </div>
+                    </Reveal>
                   );
                 })}
               </div>
@@ -645,24 +664,21 @@ export default async function SlugPage({ params }: Props) {
           </Container>
         </section>
 
-        {/* Frame 7 Divider */}
-        <div aria-hidden="true" className="relative">
-          <Image
-            src="/images/Frame7.png"
-            alt=""
-            width={2880}
-            height={162}
-            sizes="100vw"
-            className="block h-auto w-full"
-          />
-        </div>
+        {/* Data Divider */}
+        <SectionDivider
+          variant="data"
+          topColor="#fbfbfa"
+          bottomColor="#ededed"
+        />
 
         {/* Cara Kerja Section */}
-        <section className="bg-[radial-gradient(50%_50%_at_50%_50%,var(--color-background)_0%,var(--color-neutral-100)_100%)] py-16 md:py-[120px]">
+        <section className="overflow-x-clip bg-[radial-gradient(50%_50%_at_50%_50%,var(--color-background)_0%,var(--color-neutral-100)_100%)] py-16 md:py-[120px]">
           <Container size="default">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
-              {t("howWeWorkHeading")}
-            </h2>
+            <Reveal effect="naik">
+              <h2 className="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+                {t("howWeWorkHeading")}
+              </h2>
+            </Reveal>
 
             <div className="mt-10 flex flex-col items-start gap-6 md:mt-12">
               {steps.map((step, index) => {
@@ -674,34 +690,33 @@ export default async function SlugPage({ params }: Props) {
                       : "w-full md:max-w-2xl lg:max-w-3xl md:ml-32 lg:ml-56";
 
                 return (
-                  <div
+                  <Reveal
                     key={step.key}
-                    className={`${stepClass} ${step.bg} p-6 md:p-8`}
+                    effect="kiri"
+                    delay={index * 110}
+                    className="w-full"
                   >
-                    <h3 className="text-2xl font-bold tracking-tight text-neutral-900 md:text-[28px]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-900 md:text-base">
-                      {step.description}
-                    </p>
-                  </div>
+                    <div className={`${stepClass} ${step.bg} p-6 md:p-8`}>
+                      <h3 className="text-2xl font-bold tracking-tight text-neutral-900 md:text-[28px]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-neutral-900 md:text-base">
+                        {step.description}
+                      </p>
+                    </div>
+                  </Reveal>
                 );
               })}
             </div>
           </Container>
         </section>
 
-        {/* Frame 8 Divider */}
-        <div aria-hidden="true" className="relative">
-          <Image
-            src="/images/Frame8.png"
-            alt=""
-            width={2880}
-            height={162}
-            sizes="100vw"
-            className="block h-auto w-full"
-          />
-        </div>
+        {/* Data Divider */}
+        <SectionDivider
+          variant="data"
+          topColor="#ededed"
+          bottomColor="#fbfbfa"
+        />
 
         {/* Daftar Proyek Section */}
         <section
@@ -710,12 +725,14 @@ export default async function SlugPage({ params }: Props) {
         >
           <span id={locale === "id" ? "projects" : "proyek"} className="sr-only" />
           <Container size="default">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl lg:text-[48px]">
-              {t("projectsHeading")}
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600 md:text-base">
-              {t("projectsSubtitle")}
-            </p>
+            <Reveal effect="naik">
+              <h2 className="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl lg:text-[48px]">
+                {t("projectsHeading")}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600 md:text-base">
+                {t("projectsSubtitle")}
+              </p>
+            </Reveal>
 
             <ProjectShowcase
               projects={projects}
@@ -729,9 +746,11 @@ export default async function SlugPage({ params }: Props) {
         {/* Klien dan Mitra Kami Section */}
         <section className="bg-neutral-50 py-16 md:py-20">
           <Container size="default">
-            <h2 className="text-center text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
-              {home("partnersTitle")}
-            </h2>
+            <Reveal effect="naik">
+              <h2 className="text-center text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+                {home("partnersTitle")}
+              </h2>
+            </Reveal>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
               {PARTNER_LOGOS.map((logo) => (
                 <Image
@@ -823,72 +842,76 @@ export default async function SlugPage({ params }: Props) {
           <section className="pb-20 md:pb-28">
             <Container
               size="default"
-              className={`grid grid-cols-1 gap-10 lg:items-start lg:gap-8 ${
-                infoItems.length > 0
-                  ? "lg:grid-cols-[280px_1fr_220px]"
-                  : "lg:grid-cols-[280px_1fr]"
-              }`}
+              className={`grid grid-cols-1 gap-10 lg:items-start lg:gap-8 ${infoItems.length > 0
+                ? "lg:grid-cols-[280px_1fr_220px]"
+                : "lg:grid-cols-[280px_1fr]"
+                }`}
             >
               {/* Kolom 1: Langkah Kerja Sama */}
               <div>
-                <h2 className="text-xl font-bold tracking-tight text-neutral-900">
-                  {t("stepsTitle")}
-                </h2>
+                <Reveal effect="naik">
+                  <h2 className="text-xl font-bold tracking-tight text-neutral-900">
+                    {t("stepsTitle")}
+                  </h2>
+                </Reveal>
                 <ul className="mt-6 flex flex-col gap-6">
                   {steps.map((step, index) => (
-                    <li key={index} className="flex items-start gap-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-800 text-base font-bold text-white">
-                        {index + 1}
-                      </span>
-                      <p className="pt-2 text-sm font-medium leading-snug text-neutral-900">
-                        {step}
-                      </p>
-                    </li>
+                    <Reveal key={index} effect="turun" delay={index * 90}>
+                      <li className="flex items-start gap-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-800 text-base font-bold text-white">
+                          {index + 1}
+                        </span>
+                        <p className="pt-2 text-sm font-medium leading-snug text-neutral-900">
+                          {step}
+                        </p>
+                      </li>
+                    </Reveal>
                   ))}
                 </ul>
               </div>
 
               {/* Kolom 2: Form Kontak */}
-              <div>
-                <ContactForm
-                  locale={locale}
-                  labels={formLabels}
-                  errorMessages={errorMessages}
-                  invalidMessage={invalidMessage}
-                />
-              </div>
+              <Reveal effect="naik" delay={100}>
+                <div>
+                  <ContactForm
+                    locale={locale}
+                    labels={formLabels}
+                    errorMessages={errorMessages}
+                    invalidMessage={invalidMessage}
+                  />
+                </div>
+              </Reveal>
 
               {/* Kolom 3: Informasi Kontak (hanya tampil jika ada data) */}
               {infoItems.length > 0 && (
-                <div>
-                  <h2 className="text-xl font-bold tracking-tight text-neutral-900">
-                    {t("infoTitle")}
-                  </h2>
-                  <div className="mt-6 flex flex-col gap-5 text-sm text-neutral-900">
-                    {infoItems.map((item, index) => (
-                      <div key={index}>
-                        <h3 className="font-bold">{item.label}</h3>
-                        <p className="mt-1 text-neutral-600">{item.value}</p>
-                      </div>
-                    ))}
+                <Reveal effect="naik" delay={180}>
+                  <div>
+                    <h2 className="text-xl font-bold tracking-tight text-neutral-900">
+                      {t("infoTitle")}
+                    </h2>
+                    <div className="mt-6 flex flex-col gap-5 text-sm text-neutral-900">
+                      {infoItems.map((item, index) => (
+                        <div key={index}>
+                          <h3 className="font-bold">{item.label}</h3>
+                          <p className="mt-1 text-neutral-600">{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               )}
             </Container>
           </section>
         </div>
 
-        {/* Frame 9 Divider */}
-        <div aria-hidden="true" className="relative -mt-px -mb-px">
-          <Image
-            src="/images/Frame9.png"
-            alt=""
-            width={5760}
-            height={800}
-            sizes="100vw"
-            className="block h-auto w-full"
-          />
-        </div>
+        {/* Stairs Divider: mint-100 -> sun-100 */}
+        <SectionDivider
+          topColor="#d9eedf"
+          bottomColor="#d9eedf"
+          stairColors={["#fcefb8", "#fcefb8"]}
+          flipX
+          className="-mt-px -mb-px"
+        />
 
         {/* FAQ Section */}
         <ContactFaq title={faqTitle} items={faqItems} />

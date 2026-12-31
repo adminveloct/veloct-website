@@ -85,6 +85,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         precedence="default"
       />
       <body className="min-h-full flex flex-col">
+        <noscript>
+          <style>{".reveal-pending{opacity:1!important}"}</style>
+        </noscript>
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main-content"

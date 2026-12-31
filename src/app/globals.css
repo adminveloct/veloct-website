@@ -205,6 +205,10 @@ body {
   animation: veloct-flow 1s linear infinite;
 }
 
+.reveal-pending {
+  opacity: 0;
+}
+
 @keyframes reveal-naik {
   from {
     opacity: 0;
@@ -324,5 +328,8 @@ body {
   }
   .veloct-layer {
     transition: none;
+  }
+  .reveal-pending {
+    opacity: 1;
   }
 }

@@ -57,7 +57,7 @@ export default function Reveal({
       ref={ref}
       style={visible && delay ? { animationDelay: `${delay}ms` } : undefined}
       className={`${
-        visible ? EFFECT_CLASS[effect] : "opacity-0"
+        visible ? EFFECT_CLASS[effect] : "reveal-pending"
       } ${className}`}
     >
       {children}

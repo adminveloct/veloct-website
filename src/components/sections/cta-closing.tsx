@@ -2,6 +2,8 @@ import React from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
+import SectionDivider from "@/components/section-divider";
+import Reveal from "@/components/reveal";
 
 export interface CtaClosingProps {
   title: React.ReactNode;
@@ -26,13 +28,10 @@ export function CtaClosing({
         aria-hidden="true"
         className="relative bg-linear-to-r from-neutral-50 to-neutral-400/25"
       >
-        <Image
-          src="/images/Frame7.png"
-          alt=""
-          width={2880}
-          height={162}
-          sizes="100vw"
-          className="block h-auto w-full"
+        <SectionDivider
+          variant="data"
+          topColor="transparent"
+          bottomColor="transparent"
         />
       </div>
       <section className="bg-linear-to-r from-neutral-50 to-neutral-400/25 pt-10 pb-30">
@@ -51,20 +50,24 @@ export function CtaClosing({
             />
           </div>
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
-              {title}
-            </h2>
-            {subtitle && (
-              <p className="mt-4 text-base leading-7 text-neutral-700">
-                {subtitle}
-              </p>
-            )}
-            <Link
-              href={ctaHref}
-              className="btn-flame mt-6 flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 sm:inline-flex sm:w-auto"
-            >
-              {ctaText}
-            </Link>
+            <Reveal effect="naik">
+              <h2 className="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+                {title}
+              </h2>
+              {subtitle && (
+                <p className="mt-4 text-base leading-7 text-neutral-700">
+                  {subtitle}
+                </p>
+              )}
+            </Reveal>
+            <Reveal effect="pop" delay={140}>
+              <Link
+                href={ctaHref}
+                className="btn-flame mt-6 flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 sm:inline-flex sm:w-auto"
+              >
+                {ctaText}
+              </Link>
+            </Reveal>
           </div>
         </Container>
       </section>
